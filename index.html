@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instituto Inglés de Toluca | Demo Landing Page</title>
+<meta content="Landing page demo para Instituto Inglés de Toluca con oferta educativa, modelo educativo, admisiones y contacto." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            background: "#f8f6f1",
+                            surface: "#fffdf8",
+                            panel: "#f2efe7",
+                            ink: "#18253f",
+                            muted: "#5b6474",
+                            line: "#d7d4cb",
+                            primary: "#173260",
+                            primarySoft: "#dce6fb",
+                            accent: "#c73a2f",
+                            accentSoft: "#f7d7d2",
+                            gold: "#d5aa45",
+                            forest: "#3b5d4f"
+                        },
+                        fontFamily: {
+                            display: ["Montserrat", "sans-serif"],
+                            body: ["Source Sans 3", "sans-serif"]
+                        },
+                        maxWidth: {
+                            container: "1180px"
+                        },
+                        boxShadow: {
+                            soft: "0 20px 60px rgba(23, 50, 96, 0.10)",
+                            card: "0 8px 30px rgba(24, 37, 63, 0.08)"
+                        }
+                    }
+                }
+            };
+        </script>
+<style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            body {
+                background:
+                    radial-gradient(circle at top left, rgba(215, 170, 69, 0.14), transparent 30%),
+                    linear-gradient(180deg, #fdfbf6 0%, #f8f6f1 40%, #fffdf8 100%);
+            }
+
+            .hero-overlay {
+                background:
+                    linear-gradient(105deg, rgba(9, 22, 47, 0.90) 0%, rgba(18, 37, 74, 0.78) 52%, rgba(18, 37, 74, 0.40) 100%),
+                    radial-gradient(circle at top right, rgba(215, 170, 69, 0.22), transparent 28%);
+            }
+
+            .section-pattern {
+                background-image: linear-gradient(rgba(23, 50, 96, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 50, 96, 0.04) 1px, transparent 1px);
+                background-size: 26px 26px;
+            }
+
+            .menu-link.active {
+                color: #173260;
+                background: rgba(220, 230, 251, 0.95);
+            }
+
+            .tab-button.active {
+                background: #173260;
+                color: #ffffff;
+                border-color: #173260;
+            }
+
+            .tab-panel {
+                display: none;
+            }
+
+            .tab-panel.active {
+                display: grid;
+            }
+
+            .pulse-ring {
+                animation: pulse-ring 2.2s ease-out infinite;
+            }
+
+            @keyframes pulse-ring {
+                0% {
+                    transform: scale(0.8);
+                    opacity: 0.55;
+                }
+
+                80%,
+                100% {
+                    transform: scale(1.35);
+                    opacity: 0;
+                }
+            }
+        </style>
+</head>
+<body class="font-body text-ink overflow-x-hidden selection:bg-primary selection:text-white">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#10203d]/80 backdrop-blur-xl transition-all duration-300" id="main-header">
+<nav class="mx-auto flex h-20 max-w-container items-center justify-between px-5 lg:px-8" aria-label="Principal">
+<a class="flex items-center gap-3" href="#inicio">
+<div class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-card ring-1 ring-white/15">
+<img alt="Logo del Instituto Inglés de Toluca" class="h-full w-full object-contain" src="logo_IIT.jpg"/>
+                </div>
+<div class="hidden sm:block">
+<p class="font-display text-sm font-bold uppercase tracking-[0.28em] text-gold">Instituto Inglés</p>
+<p class="text-sm text-white/80">Toluca</p>
+                </div>
+            </a>
+
+<div class="hidden items-center gap-2 lg:flex" id="desktop-menu">
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="#nosotros">Nosotros</a>
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="#oferta">Oferta Educativa</a>
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="#modelo">Modelo Educativo</a>
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="#admisiones">Admisiones</a>
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="blog.html">Blog</a>
+<a class="menu-link rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white" href="#contacto">Contacto</a>
+            </div>
+
+<div class="flex items-center gap-3">
+<a class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-[#b43229] md:inline-flex" href="#contacto">Agenda una visita</a>
+<button aria-controls="mobile-menu" aria-expanded="false" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white lg:hidden" id="mobile-menu-button" type="button">
+<span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+
+<div class="hidden border-t border-white/10 bg-[#10203d]/95 px-5 py-4 lg:hidden" id="mobile-menu">
+<div class="mx-auto flex max-w-container flex-col gap-2">
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="#nosotros">Nosotros</a>
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="#oferta">Oferta Educativa</a>
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="#modelo">Modelo Educativo</a>
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="#admisiones">Admisiones</a>
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="blog.html">Blog</a>
+<a class="rounded-2xl px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+<main>
+<section class="relative isolate min-h-screen overflow-hidden pt-28" id="inicio">
+<img alt="Comunidad escolar del Instituto Inglés de Toluca" class="absolute inset-0 -z-20 h-full w-full object-cover" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/2021-05-31.webp"/>
+<div class="hero-overlay absolute inset-0 -z-10"></div>
+<div class="mx-auto grid min-h-[calc(100vh-7rem)] max-w-container items-center gap-12 px-5 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+<div class="space-y-8 text-white">
+<div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-white/90">
+<span class="h-2.5 w-2.5 rounded-full bg-gold"></span>
+                    Inscripciones abiertas 2026
+                </div>
+<div class="space-y-6">
+<h1 class="max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                        Una comunidad bilingüe que impulsa talento, valores y visión internacional.
+                    </h1>
+<p class="max-w-2xl text-lg text-white/82 sm:text-xl">
+                        Demo de landing page para Instituto Inglés de Toluca: moderna, clara y enfocada en convertir interés en visitas, admisiones y contacto directo con la escuela.
+                    </p>
+                </div>
+<div class="flex flex-col gap-4 sm:flex-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#b43229]" href="#admisiones">
+                        Iniciar proceso
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/16" href="#modelo">
+                        Conocer el modelo educativo
+                        <span class="material-symbols-outlined">school</span>
+                    </a>
+                </div>
+<div class="grid gap-4 sm:grid-cols-3">
+<div class="rounded-3xl border border-white/12 bg-white/10 p-5 backdrop-blur-sm">
+<p class="text-3xl font-bold text-white">3 niveles</p>
+<p class="mt-2 text-sm text-white/72">Preescolar, primaria y secundaria en una sola ruta formativa.</p>
+                    </div>
+<div class="rounded-3xl border border-white/12 bg-white/10 p-5 backdrop-blur-sm">
+<p class="text-3xl font-bold text-white">Modelo bilingüe</p>
+<p class="mt-2 text-sm text-white/72">Inglés integrado al día a día, proyectos y experiencias internacionales.</p>
+                    </div>
+<div class="rounded-3xl border border-white/12 bg-white/10 p-5 backdrop-blur-sm">
+<p class="text-3xl font-bold text-white">Formación integral</p>
+<p class="mt-2 text-sm text-white/72">Academia, deporte, arte, liderazgo y comunidad escolar.</p>
+                    </div>
+                </div>
+            </div>
+
+<div class="rounded-[2rem] border border-white/10 bg-white/10 p-6 text-white shadow-soft backdrop-blur-md">
+<p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Lo que resalta en esta propuesta</p>
+<div class="mt-6 grid gap-4">
+<article class="rounded-3xl bg-white/8 p-5 ring-1 ring-white/8">
+<div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 text-gold">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        </div>
+<h2 class="font-display text-2xl font-bold">Navegación clara</h2>
+<p class="mt-2 text-white/78">Cada opción del menú dirige a una sección definida y el blog ahora cuenta con un espacio demo propio dentro de la experiencia.</p>
+                    </article>
+<article class="rounded-3xl bg-white/8 p-5 ring-1 ring-white/8">
+<div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 text-gold">
+<span class="material-symbols-outlined">dashboard</span>
+                        </div>
+<h2 class="font-display text-2xl font-bold">Componentes modernos</h2>
+<p class="mt-2 text-white/78">Oferta educativa en tabs, modelo en bloques temáticos y admisiones en timeline visual.</p>
+                    </article>
+<article class="rounded-3xl bg-white/8 p-5 ring-1 ring-white/8">
+<div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 text-gold">
+<span class="material-symbols-outlined">chat</span>
+                        </div>
+<h2 class="font-display text-2xl font-bold">WhatsApp integrado</h2>
+<p class="mt-2 text-white/78">El formulario abre WhatsApp con mensaje precargado para facilitar seguimiento en una demo.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="relative -mt-10 px-5 pb-6 lg:px-8">
+<div class="mx-auto flex max-w-container flex-wrap items-center justify-center gap-3 rounded-[2rem] border border-line bg-surface px-6 py-5 shadow-card">
+<span class="rounded-full bg-primarySoft px-4 py-2 text-sm font-semibold text-primary">Educación bilingüe</span>
+<span class="rounded-full bg-accentSoft px-4 py-2 text-sm font-semibold text-accent">Aprendizaje basado en proyectos</span>
+<span class="rounded-full bg-panel px-4 py-2 text-sm font-semibold text-ink">Arte, deporte y tecnología</span>
+<span class="rounded-full bg-[#e2efe7] px-4 py-2 text-sm font-semibold text-forest">Comunidad con valores</span>
+<span class="rounded-full bg-[#f7ecd0] px-4 py-2 text-sm font-semibold text-[#9c6c17]">Preparación internacional</span>
+        </div>
+    </section>
+
+<section class="py-20" id="nosotros">
+<div class="mx-auto grid max-w-container gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+<div class="space-y-6">
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Nosotros</p>
+<h2 class="max-w-xl font-display text-3xl font-extrabold text-ink sm:text-4xl">Educación integral para cada etapa del crecimiento.</h2>
+<p class="max-w-2xl text-lg text-muted">
+                Desde preescolar hasta secundaria, acompañamos el desarrollo académico, emocional y social de nuestros alumnos con un modelo bilingüe, humanista y moderno.
+            </p>
+<div class="grid gap-4 sm:grid-cols-2">
+<article class="rounded-[1.75rem] border border-line bg-surface p-6 shadow-card">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
+<span class="material-symbols-outlined">volunteer_activism</span>
+                    </div>
+<h3 class="font-display text-xl font-bold text-ink">Enfoque humanista</h3>
+<p class="mt-3 text-muted">Promovemos empatía, responsabilidad, trabajo en equipo y confianza para aprender con propósito.</p>
+                </article>
+<article class="rounded-[1.75rem] border border-line bg-surface p-6 shadow-card">
+<div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-white">
+<span class="material-symbols-outlined">language</span>
+                    </div>
+<h3 class="font-display text-xl font-bold text-ink">Visión global</h3>
+<p class="mt-3 text-muted">Formamos estudiantes capaces de comunicarse, colaborar y destacar en entornos multiculturales.</p>
+                </article>
+            </div>
+        </div>
+
+<div class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-soft">
+<img alt="Estudiantes del Instituto Inglés de Toluca en actividades escolares" class="h-[320px] w-full object-cover sm:h-[420px]" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/539530788_1304879061648247_6464720251285028622_n.jpg?w=1440"/>
+<div class="grid gap-4 border-t border-line p-6 sm:grid-cols-3">
+<div>
+<p class="text-sm uppercase tracking-[0.16em] text-muted">Comunidad</p>
+<p class="mt-2 text-lg font-semibold text-ink">Acompañamiento cercano</p>
+                </div>
+<div>
+<p class="text-sm uppercase tracking-[0.16em] text-muted">Ambiente</p>
+<p class="mt-2 text-lg font-semibold text-ink">Seguro y estimulante</p>
+                </div>
+<div>
+<p class="text-sm uppercase tracking-[0.16em] text-muted">Propósito</p>
+<p class="mt-2 text-lg font-semibold text-ink">Aprender para transformar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+<section class="section-pattern py-20" id="oferta">
+<div class="mx-auto max-w-container px-5 lg:px-8">
+<div class="mx-auto max-w-3xl text-center">
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Oferta Educativa</p>
+<h2 class="mt-4 font-display text-3xl font-extrabold text-ink sm:text-4xl">Trayectorias académicas diseñadas para crecer con confianza.</h2>
+<p class="mt-4 text-lg text-muted">
+                Explora cada nivel en un formato tipo tabulador para destacar sus fortalezas de forma clara y visual.
+            </p>
+        </div>
+
+<div class="mt-10 flex flex-wrap justify-center gap-3" role="tablist" aria-label="Niveles educativos">
+<button aria-controls="tab-preescolar" aria-selected="true" class="tab-button active rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary" data-tab="preescolar" role="tab" type="button">Preescolar</button>
+<button aria-controls="tab-primaria" aria-selected="false" class="tab-button rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary" data-tab="primaria" role="tab" type="button">Primaria</button>
+<button aria-controls="tab-secundaria" aria-selected="false" class="tab-button rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary" data-tab="secundaria" role="tab" type="button">Secundaria</button>
+        </div>
+
+<div class="mt-8">
+<article class="tab-panel active items-stretch gap-8 rounded-[2rem] border border-line bg-surface p-6 shadow-soft lg:grid-cols-[1.05fr_0.95fr]" id="tab-preescolar" role="tabpanel">
+<img alt="Niños de preescolar aprendiendo mediante el juego" class="h-full min-h-[280px] w-full rounded-[1.5rem] object-cover" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"/>
+<div class="flex flex-col justify-between gap-6">
+<div>
+<div class="inline-flex rounded-full bg-primarySoft px-4 py-2 text-sm font-semibold text-primary">Etapa de descubrimiento</div>
+<h3 class="mt-4 font-display text-3xl font-extrabold text-ink">Preescolar</h3>
+<p class="mt-4 text-lg text-muted">
+                            En esta etapa sembramos las bases del aprendizaje con un enfoque bilingüe, lúdico y afectivo. Los niños descubren el mundo a través del juego, el arte y la exploración.
+                        </p>
+<div class="mt-6 grid gap-3 sm:grid-cols-2">
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Bilingüismo natural</p>
+<p class="mt-2 text-sm text-muted">Contacto cotidiano con inglés y español en un entorno cercano.</p>
+                            </div>
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Aprendizaje sensible</p>
+<p class="mt-2 text-sm text-muted">Rutinas, juego guiado y acompañamiento emocional en cada actividad.</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="flex flex-col gap-3 sm:flex-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition hover:bg-[#12284d]" href="https://institutoinglestoluca.wordpress.com/preescolar/" rel="noreferrer" target="_blank">
+                            Ver programa
+                            <span class="material-symbols-outlined">open_in_new</span>
+                        </a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-primary hover:text-primary" href="#contacto">Solicitar informes</a>
+                    </div>
+                </div>
+            </article>
+
+<article class="tab-panel items-stretch gap-8 rounded-[2rem] border border-line bg-surface p-6 shadow-soft lg:grid-cols-[1.05fr_0.95fr]" id="tab-primaria" role="tabpanel">
+<img alt="Alumnos de primaria participando en clase" class="h-full min-h-[280px] w-full rounded-[1.5rem] object-cover" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80"/>
+<div class="flex flex-col justify-between gap-6">
+<div>
+<div class="inline-flex rounded-full bg-accentSoft px-4 py-2 text-sm font-semibold text-accent">Etapa de consolidación</div>
+<h3 class="mt-4 font-display text-3xl font-extrabold text-ink">Primaria</h3>
+<p class="mt-4 text-lg text-muted">
+                            Fomentamos el pensamiento crítico, la creatividad y la responsabilidad. Nuestros alumnos aprenden inglés y español con naturalidad, fortaleciendo la comunicación, las matemáticas y las ciencias.
+                        </p>
+<div class="mt-6 grid gap-3 sm:grid-cols-2">
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Pensamiento lógico</p>
+<p class="mt-2 text-sm text-muted">Matemáticas, ciencias y comunicación con bases sólidas y seguimiento constante.</p>
+                            </div>
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Creatividad aplicada</p>
+<p class="mt-2 text-sm text-muted">Proyectos, retos y actividades para aprender haciendo.</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="flex flex-col gap-3 sm:flex-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition hover:bg-[#12284d]" href="https://institutoinglestoluca.wordpress.com/primaria/" rel="noreferrer" target="_blank">
+                            Ver programa
+                            <span class="material-symbols-outlined">open_in_new</span>
+                        </a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-primary hover:text-primary" href="#admisiones">Conocer admisiones</a>
+                    </div>
+                </div>
+            </article>
+
+<article class="tab-panel items-stretch gap-8 rounded-[2rem] border border-line bg-surface p-6 shadow-soft lg:grid-cols-[1.05fr_0.95fr]" id="tab-secundaria" role="tabpanel">
+<img alt="Estudiantes de secundaria trabajando en equipo" class="h-full min-h-[280px] w-full rounded-[1.5rem] object-cover" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=80"/>
+<div class="flex flex-col justify-between gap-6">
+<div>
+<div class="inline-flex rounded-full bg-[#f7ecd0] px-4 py-2 text-sm font-semibold text-[#9c6c17]">Etapa de liderazgo</div>
+<h3 class="mt-4 font-display text-3xl font-extrabold text-ink">Secundaria</h3>
+<p class="mt-4 text-lg text-muted">
+                            En esta etapa consolidamos la madurez académica y personal. Los estudiantes participan en proyectos interdisciplinarios, actividades científicas y programas de liderazgo.
+                        </p>
+<div class="mt-6 grid gap-3 sm:grid-cols-2">
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Proyección internacional</p>
+<p class="mt-2 text-sm text-muted">Preparación académica con visión global y retos de mayor autonomía.</p>
+                            </div>
+<div class="rounded-3xl bg-panel p-4">
+<p class="font-semibold text-ink">Madurez integral</p>
+<p class="mt-2 text-sm text-muted">Liderazgo, trabajo interdisciplinario y acompañamiento personal.</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="flex flex-col gap-3 sm:flex-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition hover:bg-[#12284d]" href="https://institutoinglestoluca.wordpress.com/secundaria/" rel="noreferrer" target="_blank">
+                            Ver programa
+                            <span class="material-symbols-outlined">open_in_new</span>
+                        </a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-primary hover:text-primary" href="#contacto">Hablar con admisiones</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+    </section>
+
+<section class="py-20" id="modelo">
+<div class="mx-auto max-w-container px-5 lg:px-8">
+<div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+<div class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-soft">
+<img alt="Modelo educativo del Instituto Inglés de Toluca" class="h-full min-h-[360px] w-full object-cover" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/539530788_1304879061648247_6464720251285028622_n.jpg?w=1440"/>
+                </div>
+
+<div class="space-y-6">
+<div>
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Modelo Educativo</p>
+<h2 class="mt-4 font-display text-3xl font-extrabold text-ink sm:text-4xl">Un modelo que forma personas, no solo estudiantes.</h2>
+<p class="mt-4 text-lg text-muted">
+                        En el Instituto Inglés de Toluca creemos que la educación debe trascender el aula. Nuestro modelo se basa en tres pilares fundamentales:
+                    </p>
+                </div>
+
+<div class="grid gap-4 sm:grid-cols-3">
+<article class="rounded-[1.75rem] border border-line bg-surface p-5 shadow-card">
+<span class="material-symbols-outlined text-3xl text-primary">language</span>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Educación bilingüe e internacional</h3>
+<p class="mt-3 text-muted">El dominio del inglés se desarrolla de forma natural, mediante práctica diaria y exposición constante.</p>
+                    </article>
+<article class="rounded-[1.75rem] border border-line bg-surface p-5 shadow-card">
+<span class="material-symbols-outlined text-3xl text-primary">family_home</span>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Formación integral</h3>
+<p class="mt-3 text-muted">Integramos aprendizaje académico con valores humanos, arte, deporte y tecnología.</p>
+                    </article>
+<article class="rounded-[1.75rem] border border-line bg-surface p-5 shadow-card">
+<span class="material-symbols-outlined text-3xl text-primary">lightbulb</span>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Innovación pedagógica</h3>
+<p class="mt-3 text-muted">Aplicamos metodologías activas como aprendizaje basado en proyectos, inteligencias múltiples y trabajo colaborativo.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+<div class="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+<div class="grid gap-6">
+<article class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-card">
+<div class="grid gap-0 md:grid-cols-[0.92fr_1.08fr]">
+<img alt="Actividades deportivas escolares" class="h-full min-h-[280px] w-full object-cover" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/robotica_746x419.jpg?w=746"/>
+<div class="p-6">
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Actividades deportivas</p>
+<ul class="mt-4 grid gap-3 text-base text-muted sm:grid-cols-2">
+<li class="rounded-2xl bg-panel px-4 py-3">Fútbol</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Básquetbol</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Atletismo</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Voleibol</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Tocho bandera</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Gimnasia y danza deportiva</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Box</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Porristas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+<article class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-card">
+<div class="grid gap-0 md:grid-cols-[0.92fr_1.08fr]">
+<img alt="Actividades artísticas y culturales" class="h-full min-h-[280px] w-full object-cover" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/489529860_1176567117812776_829405832939849368_n-edited.jpg"/>
+<div class="p-6">
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Actividades artísticas y culturales</p>
+<ul class="mt-4 grid gap-3 text-base text-muted sm:grid-cols-2">
+<li class="rounded-2xl bg-panel px-4 py-3">Música</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Teatro escolar</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Artes plásticas y visuales</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Danza folklórica y contemporánea</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Taller de oratoria y debate</li>
+<li class="rounded-2xl bg-panel px-4 py-3">Club de lectura y redacción</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+<aside class="space-y-6 rounded-[2rem] border border-line bg-[#13284d] p-8 text-white shadow-soft">
+<div>
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-gold">Sistema trilingüe</p>
+<h3 class="mt-4 font-display text-3xl font-extrabold">Más herramientas para el futuro.</h3>
+                </div>
+<ul class="grid gap-4 text-white/80">
+<li class="rounded-3xl border border-white/10 bg-white/6 p-4">Incremento de oportunidades académicas y laborales.</li>
+<li class="rounded-3xl border border-white/10 bg-white/6 p-4">Comprensión intercultural y apertura global.</li>
+<li class="rounded-3xl border border-white/10 bg-white/6 p-4">Preparación para exámenes internacionales KET, PET, FCE y DELF.</li>
+                </ul>
+<blockquote class="rounded-[1.75rem] border border-white/10 bg-white/6 p-6 text-lg leading-relaxed text-white/90">
+                    “Nuestro modelo educativo une el conocimiento, los valores y la visión internacional para formar líderes íntegros, empáticos y preparados para transformar su entorno.”
+                </blockquote>
+<a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-primary transition hover:bg-[#eef3ff]" href="#contacto">
+                    Solicitar una visita guiada
+                    <span class="material-symbols-outlined">east</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+    </section>
+
+<section class="py-20" id="admisiones">
+<div class="mx-auto max-w-container px-5 lg:px-8">
+<div class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-soft">
+<div class="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+<div class="relative min-h-[340px] overflow-hidden bg-primary">
+<img alt="Proceso de admisiones" class="absolute inset-0 h-full w-full object-cover opacity-90" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/freepik__the-style-is-candid-image-photography-with-natural__23480.png?strip=info&w=1024"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0d1d39] via-[#0d1d39]/65 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-8 text-white">
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Admisiones</p>
+<h2 class="mt-4 font-display text-3xl font-extrabold">El futuro de tus hijos comienza aquí.</h2>
+<p class="mt-3 max-w-md text-white/82">
+                        Descubre por qué formar parte de la comunidad es una gran opción para acompañar su crecimiento académico y personal.
+                    </p>
+                </div>
+            </div>
+
+<div class="p-6 sm:p-8 lg:p-10">
+<div class="grid gap-5">
+<article class="flex gap-4 rounded-[1.5rem] border border-line bg-panel p-5">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">1</div>
+<div>
+<h3 class="font-display text-xl font-bold text-ink">Llena el formulario</h3>
+<p class="mt-2 text-muted">Inicia el proceso de admisión completando y enviando el formulario que encontrarás en esta página.</p>
+                        </div>
+                    </article>
+<article class="flex gap-4 rounded-[1.5rem] border border-line bg-panel p-5">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">2</div>
+<div>
+<h3 class="font-display text-xl font-bold text-ink">Agenda una cita</h3>
+<p class="mt-2 text-muted">Coordina una atención personalizada con la encargada de admisiones para conocer el proceso y resolver dudas.</p>
+                        </div>
+                    </article>
+<article class="flex gap-4 rounded-[1.5rem] border border-line bg-panel p-5">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">3</div>
+<div>
+<h3 class="font-display text-xl font-bold text-ink">Presenta el examen</h3>
+<p class="mt-2 text-muted">El aspirante realiza la evaluación correspondiente al grado solicitado: preescolar, primaria o secundaria.</p>
+                        </div>
+                    </article>
+<article class="flex gap-4 rounded-[1.5rem] border border-line bg-panel p-5">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">4</div>
+<div>
+<h3 class="font-display text-xl font-bold text-ink">Completa la inscripción</h3>
+<p class="mt-2 text-muted">En caso de admisión, recibirás el procedimiento para formalizar la inscripción. Ya estás a un paso.</p>
+                        </div>
+                    </article>
+                </div>
+
+<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-white transition hover:bg-[#b43229]" href="#contacto">
+                        Quiero iniciar admisión
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-primary hover:text-primary" href="https://institutoinglestoluca.wordpress.com/?page_id=211" rel="noreferrer" target="_blank">Ver página institucional</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </section>
+
+<section class="py-20" id="contacto">
+<div class="mx-auto max-w-container px-5 lg:px-8">
+<div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+<div class="rounded-[2rem] border border-line bg-surface p-6 shadow-soft sm:p-8">
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Contacto</p>
+<h2 class="mt-4 font-display text-3xl font-extrabold text-ink sm:text-4xl">Queremos conocerte y resolver todas tus dudas.</h2>
+<p class="mt-4 max-w-2xl text-lg text-muted">
+                    Ponte en contacto con nosotros para recibir información sobre inscripciones, recorridos o nuestro modelo educativo. Completa el formulario y prepara tu mensaje para WhatsApp en un solo paso.
+                </p>
+
+<form class="mt-8 grid gap-5" id="contact-form">
+<div>
+<label class="mb-2 block text-sm font-semibold text-ink" for="name">Nombre</label>
+<input class="w-full rounded-2xl border-line bg-white px-4 py-3 text-base text-ink placeholder:text-[#8b91a1] focus:border-primary focus:ring-primary" id="name" name="name" placeholder="Nombre completo" required type="text"/>
+                    </div>
+<div>
+<label class="mb-2 block text-sm font-semibold text-ink" for="email">Email</label>
+<input class="w-full rounded-2xl border-line bg-white px-4 py-3 text-base text-ink placeholder:text-[#8b91a1] focus:border-primary focus:ring-primary" id="email" name="email" placeholder="correo@ejemplo.com" required type="email"/>
+                    </div>
+<div>
+<label class="mb-2 block text-sm font-semibold text-ink" for="message">Mensaje</label>
+<textarea class="min-h-[150px] w-full rounded-2xl border-line bg-white px-4 py-3 text-base text-ink placeholder:text-[#8b91a1] focus:border-primary focus:ring-primary" id="message" name="message" placeholder="Cuéntanos qué nivel te interesa o qué información deseas recibir."></textarea>
+                    </div>
+<div class="flex flex-col gap-3 sm:flex-row">
+<button class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white transition hover:bg-[#12284d]" type="submit">
+                        Enviar por WhatsApp
+                        <span class="material-symbols-outlined">chat</span>
+                    </button>
+<a class="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-primary hover:text-primary" href="https://institutoinglestoluca.wordpress.com/contacto/" rel="noreferrer" target="_blank">
+                        Formulario institucional
+                        <span class="material-symbols-outlined">open_in_new</span>
+                    </a>
+                </div>
+<p class="text-sm text-muted">Demo: el formulario abre WhatsApp con un mensaje precargado para facilitar el seguimiento comercial sin backend.</p>
+                </form>
+
+<div class="mt-8 grid gap-4 sm:grid-cols-3">
+<a class="rounded-[1.5rem] border border-line bg-panel p-5 transition hover:-translate-y-0.5 hover:shadow-card" href="https://www.facebook.com/institutoinglesdetoluca" rel="noreferrer" target="_blank">
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Facebook</p>
+<p class="mt-2 font-display text-xl font-bold text-ink">Comunidad y avisos</p>
+                    </a>
+<a class="rounded-[1.5rem] border border-line bg-panel p-5 transition hover:-translate-y-0.5 hover:shadow-card" href="https://www.instagram.com/inst_itutoingles" rel="noreferrer" target="_blank">
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Instagram</p>
+<p class="mt-2 font-display text-xl font-bold text-ink">Vida escolar</p>
+                    </a>
+<a class="rounded-[1.5rem] border border-line bg-panel p-5 transition hover:-translate-y-0.5 hover:shadow-card" href="https://x.com/inglesdetoluca" rel="noreferrer" target="_blank">
+<p class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">X</p>
+<p class="mt-2 font-display text-xl font-bold text-ink">Noticias institucionales</p>
+                    </a>
+                </div>
+            </div>
+
+<div class="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-soft">
+<img alt="Contacto del Instituto Inglés de Toluca" class="h-[360px] w-full object-cover sm:h-[440px]" src="https://institutoinglestoluca.wordpress.com/wp-content/uploads/2025/10/2021-05-31.webp"/>
+<div class="grid gap-6 p-6 sm:p-8">
+<div>
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Atención cercana</p>
+<h3 class="mt-3 font-display text-3xl font-extrabold text-ink">Una experiencia de contacto simple y directa.</h3>
+                    </div>
+<div class="grid gap-4">
+<div class="rounded-[1.5rem] bg-panel p-5">
+<p class="font-semibold text-ink">Ideal para demo comercial</p>
+<p class="mt-2 text-muted">El usuario puede dejar sus datos y abrir WhatsApp con un mensaje listo para enviar.</p>
+                        </div>
+<div class="rounded-[1.5rem] bg-panel p-5">
+<p class="font-semibold text-ink">Mejora de conversión</p>
+<p class="mt-2 text-muted">El CTA también aparece de forma flotante para captar interés en cualquier momento del recorrido.</p>
+                        </div>
+<div class="rounded-[1.5rem] bg-panel p-5">
+<p class="font-semibold text-ink">Siguiente iteración posible</p>
+<p class="mt-2 text-muted">Conectar el formulario a un backend, CRM o Google Sheets cuando se pase de demo a producción.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+</main>
+
+<footer class="border-t border-[#20355e] bg-[#10203d] py-12 text-white">
+<div class="mx-auto grid max-w-container gap-8 px-5 lg:grid-cols-[1.2fr_0.9fr_0.9fr] lg:px-8">
+<div>
+<p class="font-display text-2xl font-extrabold">Instituto Inglés de Toluca</p>
+<p class="mt-4 max-w-md text-white/72">Demo de landing page con estructura clara de navegación, contenido institucional y llamado a contacto inmediato.</p>
+            </div>
+<div>
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Secciones</p>
+<div class="mt-4 grid gap-2 text-white/75">
+<a class="transition hover:text-white" href="#inicio">Inicio</a>
+<a class="transition hover:text-white" href="#oferta">Oferta educativa</a>
+<a class="transition hover:text-white" href="#modelo">Modelo educativo</a>
+<a class="transition hover:text-white" href="#admisiones">Admisiones</a>
+<a class="transition hover:text-white" href="#contacto">Contacto</a>
+                </div>
+            </div>
+<div>
+<p class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Enlaces externos</p>
+<div class="mt-4 grid gap-2 text-white/75">
+<a class="transition hover:text-white" href="https://institutoinglestoluca.wordpress.com/" rel="noreferrer" target="_blank">Sitio institucional</a>
+<a class="transition hover:text-white" href="blog.html">Blog</a>
+<a class="transition hover:text-white" href="https://institutoinglestoluca.wordpress.com/contacto/" rel="noreferrer" target="_blank">Contacto oficial</a>
+                </div>
+            </div>
+        </div>
+<div class="mx-auto mt-10 max-w-container border-t border-white/10 px-5 pt-6 text-sm text-white/55 lg:px-8">© 2026 Instituto Inglés de Toluca. Demo visual para presentación.</div>
+</footer>
+
+<a aria-label="Abrir WhatsApp" class="group fixed bottom-6 right-6 z-50 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5" href="https://wa.me/?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20admisiones%20en%20Instituto%20Ingl%C3%A9s%20de%20Toluca" id="floating-whatsapp" rel="noreferrer" target="_blank">
+<span class="absolute inset-0 -z-10 rounded-full bg-[#25D366] pulse-ring"></span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 24;">chat</span>
+<span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+<script>
+            const header = document.getElementById('main-header');
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuLinks = Array.from(document.querySelectorAll('.menu-link[href^="#"]'));
+            const sections = Array.from(document.querySelectorAll('main section[id]'));
+            const tabButtons = Array.from(document.querySelectorAll('.tab-button'));
+            const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+            const contactForm = document.getElementById('contact-form');
+            const floatingWhatsapp = document.getElementById('floating-whatsapp');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 24) {
+                    header.classList.add('shadow-card');
+                } else {
+                    header.classList.remove('shadow-card');
+                }
+            });
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', String(!isExpanded));
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    menuLinks.forEach((link) => {
+                        const isActive = link.getAttribute('href') === `#${entry.target.id}`;
+                        link.classList.toggle('active', isActive);
+                    });
+                });
+            }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
+
+            sections.forEach((section) => sectionObserver.observe(section));
+
+            tabButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const target = button.dataset.tab;
+
+                    tabButtons.forEach((tabButton) => {
+                        const isActive = tabButton === button;
+                        tabButton.classList.toggle('active', isActive);
+                        tabButton.setAttribute('aria-selected', String(isActive));
+                    });
+
+                    tabPanels.forEach((panel) => {
+                        panel.classList.toggle('active', panel.id === `tab-${target}`);
+                    });
+                });
+            });
+
+            const buildWhatsappUrl = (name, email, message) => {
+                const whatsappMessage = [
+                    'Hola, me interesa recibir información de Instituto Inglés de Toluca.',
+                    `Nombre: ${name}`,
+                    `Email: ${email}`,
+                    `Mensaje: ${message || 'Quiero conocer más sobre admisiones.'}`
+                ].join('\n');
+
+                return `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+            };
+
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const formData = new FormData(contactForm);
+                const name = (formData.get('name') || '').toString().trim();
+                const email = (formData.get('email') || '').toString().trim();
+                const message = (formData.get('message') || '').toString().trim();
+
+                if (!name || !email) {
+                    return;
+                }
+
+                window.open(buildWhatsappUrl(name, email, message), '_blank', 'noopener,noreferrer');
+            });
+
+            floatingWhatsapp.addEventListener('click', () => {
+                floatingWhatsapp.href = buildWhatsappUrl('Visitante demo', 'sin correo', 'Quiero información sobre admisiones y una visita guiada.');
+            });
+        </script>
+</body>
+</html>
